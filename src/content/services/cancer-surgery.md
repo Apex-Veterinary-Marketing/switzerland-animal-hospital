@@ -17,7 +17,7 @@ contentBlocks:
     style: "default"
   - body: "<p>After surgery, post-operative care and monitoring are essential for a smooth recovery. Our team will provide detailed instructions on pain management, wound care, and follow-up visits. Depending on the case, we may recommend additional treatments such as chemotherapy or radiation therapy to optimize your pet’s health.</p><p>If your pet has been diagnosed with cancer, don’t wait to explore surgical options. <a href=\"/request-an-appointment\">Contact</a> Switzerland Animal Hospital at <a href=\"tel:+19048305156\">(904) 287-2527</a> to schedule a consultation. We are dedicated to helping your pet live a comfortable, happy life.</p>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/cancer-surgery.jpg\" alt=\"Cancer Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

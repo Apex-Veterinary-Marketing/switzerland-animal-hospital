@@ -15,7 +15,7 @@ contentBlocks:
     style: "default"
   - body: "<h2>Benefits of Spaying or Neutering Your Animal:</h2><ul role=\"list\"><li>Removes Heat Cycles, Which Eliminates Related Bleeding, Nervous Behavior, and Whimpering</li><li>Reduces Risk of Common Cancers</li><li>Minimizes Anxious and Aggressive Behavior</li></ul><h2>What Does it Mean to Spay or Neuter?</h2><p><strong>Spaying </strong>is the process of removing a female animal's ovaries and uterus. It also reduces anxious behavior and prevents ovarian cancer.</p><p><strong>Neutering</strong> is the process of removing a male animal's testes.</p><p>Studies show that spayed and neutered pets live 18 to 23 percent longer than those who are not.</p><div class=\"w-embed\"><a class=\"button button-color-outline w-inline-block\" href=\"/request-an-appointment\" style=\"margin-bottom: 1em;\"><div>Schedule an Appointment</div></a></div>"
     style: "cta"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/spay-neuter-near-me.jpg\" alt=\"Spay & Neuter at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

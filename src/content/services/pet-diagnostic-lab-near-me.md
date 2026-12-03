@@ -20,7 +20,7 @@ contentBlocks:
   - body: "<h2>Our In-House Lab Includes:</h2><ul role=\"list\"><li>Blood Chemistry and Complete Blood Cell Count (CBC)</li><li>Bloodwork to Assess Liver, Kidney, and Adrenal Gland Function</li><li>Urinalysis</li><li>Skin Scraping</li><li>Testing for Viruses (Feline Leukemia Virus, and Feline Immunodeficiency Virus)</li><li>Heartworm Testing</li><li>Ear and Skin</li><li>Cytologies to Detect Bacterial and Yeast Infections</li><li>Fine Needle Aspirate of Tumors</li></ul><h2>Additional Services</h2><ul role=\"list\"><li>Pancreatitis Testing</li><li>Bacterial Cultures</li><li>Fungal Cultures</li><li>Comprehensive Thyroid Panels</li><li>Intestinal Parasite Exam</li><li>Tick Panels</li><li>Vaccine Titers</li><li>Histopathology</li></ul>"
     imageSrc: "/images/site/diagnostic-lab-2-.jpg"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/pet-diagnostic-lab-near-me.jpg\" alt=\"Pet Diagnostic Lab at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

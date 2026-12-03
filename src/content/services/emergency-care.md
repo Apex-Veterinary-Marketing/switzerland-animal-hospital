@@ -17,7 +17,7 @@ contentBlocks:
     style: "default"
   - body: "<figure class=\"emergency-care-image\"><img src=\"/images/site/6995b92dc8836a72e72f2619_close-up-dog-getting-examined-with-stethoscope-hand-confident-veterinarian-moving-stethoscope-check-dogs-lungs-abdomen_549566-348.jpeg\" alt=\"Veterinarian examining a dog with a stethoscope\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/emergency-care.jpg\" alt=\"Emergency Care at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
 faqs: []
 ---

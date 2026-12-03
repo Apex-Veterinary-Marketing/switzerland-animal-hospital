@@ -16,7 +16,7 @@ contentBlocks:
     style: "default"
   - body: "<p>Laser therapy uses specific wavelengths of red and near-infrared light to penetrate deep into tissues, stimulating cellular activity and promoting blood flow. This accelerates the body’s natural healing processes, making it highly effective for conditions like arthritis, joint pain, and soft tissue injuries.</p><p>If your pet suffers from pain, inflammation, or slow-healing injuries, Laser therapy may be the solution. <a href=\"/request-an-appointment\">Contact us</a> or call us at <a href=\"tel:+19048305156\">(904) 287-2527</a> to schedule an appointment at Switzerland Animal Hospital in Saint Johns, FL.</p>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/k-laser-therapy.jpg\" alt=\"Laser Therapy at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

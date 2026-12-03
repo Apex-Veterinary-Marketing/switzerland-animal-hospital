@@ -16,7 +16,7 @@ contentBlocks:
     style: "default"
   - body: "<h2>The Benefits of Digital Imaging</h2><p>We invested in the latest technology to ensure your pet receives the highest standard of care:</p><ul role=\"list\"><li><strong>Instant Results:</strong> Immediate images lead to faster treatment.</li><li><strong>Superior Clarity:</strong> High-definition views help us spot subtle issues.</li><li><strong>Safety:</strong> Lower radiation exposure than traditional film.</li><li><strong>Easy Sharing:</strong> We can instantly email images to specialists if needed.</li></ul><p>Whether it’s a routine check or an emergency, our team is here to provide the answers you need with the compassion your pet deserves.</p><p><a href=\"/request-an-appointment\"><strong>Contact</strong></a><strong> Switzerland Animal Hospital at </strong><a href=\"tel:+19048305156\"><strong>(904) 287-2527 </strong></a><strong>to schedule an appointment.</strong></p>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/digital-radiology-near-me.jpg\" alt=\"Digital Radiology at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

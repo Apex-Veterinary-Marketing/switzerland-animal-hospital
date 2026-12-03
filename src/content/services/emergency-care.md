@@ -15,7 +15,7 @@ contentBlocks:
     style: "default"
   - body: "<p>We understand how stressful emergencies can be for pet owners. That’s why we prioritize clear communication, keeping you informed while providing swift, effective treatment. Our goal is to deliver the highest level of care when your pet needs it most, ensuring their comfort and safety throughout the process.  </p><p>If your pet is experiencing a medical emergency, <a href=\"/request-an-appointment\">contact us</a> or call Switzerland Animal Hospital immediately at <a href=\"tel:+19048305156\">(904) 287-2527</a>. Our team is here to provide expert emergency care when every moment matters.</p>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"emergency-care-image\"><img src=\"/images/site/6995b92dc8836a72e72f2619_close-up-dog-getting-examined-with-stethoscope-hand-confident-veterinarian-moving-stethoscope-check-dogs-lungs-abdomen_549566-348.jpeg\" alt=\"Veterinarian examining a dog with a stethoscope\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: ""
     style: "default"

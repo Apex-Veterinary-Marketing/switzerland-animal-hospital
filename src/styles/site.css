@@ -323,3 +323,11 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
 .office-gallery-lightbox:hover .office-gallery-lightbox-overlay { opacity: 1; }
 /* Gallery thumbnails keep Webflow's 242x181 height attribute (the global img reset above would shrink them). */
 img.office-gallery-thumbnail { height: 181px; }
+
+/* Service content photos: full width of the text column, rounded like the site's other images. */
+.services-content-rt figure.service-photo,
+.services-content-rt figure.emergency-care-image { display: block; width: 100%; margin: 1.5em 0; }
+.services-content-rt figure.service-photo > img,
+.services-content-rt figure.emergency-care-image > img { display: block; width: 100%; max-width: none; height: auto; border-radius: 1em; }
+.services-content-rt figure.service-photo,
+.services-content-rt figure.emergency-care-image { max-width: 100%; }

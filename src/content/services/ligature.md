@@ -14,7 +14,7 @@ metaDescription: "Switzerland Animal Hospital offers expert LigaSure services fo
 contentBlocks:
   - body: "<h2>LigaSure Surgery for Pets in Saint Johns, FL</h2><p>At Switzerland Animal Hospital, we offer <strong>LigaSure Surgeries </strong>designed to safely control bleeding during major surgeries without the need for traditional sutures. Using precise cautery, our veterinary team can perform these procedures efficiently while minimizing trauma and promoting faster recovery for your pet.</p><p>‍</p>"
     style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ligature.jpg\" alt=\"LigaSure at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ligature.jpg\" alt=\"LigaSure at Switzerland Animal Hospital\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
     style: "default"
   - body: "<div class=\"w-embed\"><a class=\"button button-color-outline w-inline-block\" href=\"/request-an-appointment\" style=\"margin-bottom: 1em;\"><div>Schedule an Appointment</div></a></div>"
     style: "cta"

@@ -19,7 +19,7 @@ contentBlocks:
     style: "default"
   - body: "<h2>Why Is Preventative Care So Important?</h2><p>Preventative exam appointments are essential for detecting hidden health concerns long before they become serious. By identifying these issues early, we can provide more effective treatment and ensure your pet enjoys a vibrant, healthy life. </p><p>For more information about our preventative pet care exams or to make an appointment with your Saint Johns veterinarian, please <a href=\"/request-an-appointment\">contact us</a> or call us at <a href=\"tel:+19048305156\">(904) 287-2527</a> today.</p>"
     style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/pet-examinations-near-me.jpg\" alt=\"Wellness Exam at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/pet-examinations-near-me.jpg\" alt=\"Wellness Exam at Switzerland Animal Hospital\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
     style: "default"
 faqs: []
 ---

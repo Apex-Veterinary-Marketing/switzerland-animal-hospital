@@ -29,10 +29,13 @@ function textHtml(body: string) {
     : `<div class="services-content-block-4"><div class="services-content-rt w-dyn-bind-empty w-richtext"></div></div>`;
 }
 
-/** An image slot: the wrapper always exists on the live page, the image only when the CMS slot has one. */
+/**
+ * An image slot. The live page prints an empty 640px wrapper when the CMS slot has no image; that wrapper is
+ * the blank space, so an empty slot prints nothing here (photos sit in the text blocks instead).
+ */
 function imageHtml(src?: string) {
-  const img = src ? `<img alt="" class="image-fluid-4 rounded-corners services" loading="lazy" src="${escapeHtml(src)}"/>` : "";
-  return `<div class="div-service-images">${img}</div>`;
+  if (!src) return "";
+  return `<div class="div-service-images"><img alt="" class="image-fluid-4 rounded-corners services" loading="lazy" src="${escapeHtml(src)}"/></div>`;
 }
 
 /** The FAQ accordion (live: service-faqs-content). Answers are the CMS rich text. */

@@ -17,7 +17,8 @@ contentBlocks:
     style: "default"
   - body: "<p>Signs that amputation may be the best option include chronic pain, an irreparable fracture, bone cancer, or severe nerve damage. Our veterinarians conduct thorough evaluations to determine the most appropriate course of action, prioritizing your pet’s comfort and long-term well-being.</p><p>If your pet requires amputation surgery, <a href=\"/request-an-appointment\">contact</a> Switzerland Animal Hospital at <a href=\"tel:+19048305156\">(904) 287-2527</a> to discuss treatment options. Our compassionate team is here to support you and your pet every step of the way.</p>"
     style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/amputation.jpg\" alt=\"Amputation at Switzerland Animal Hospital\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
+  - body: ""
+    imageSrc: "/images/pexels/amputation.jpg"
     style: "default"
 faqs: []
 ---

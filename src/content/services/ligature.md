@@ -16,7 +16,7 @@ contentBlocks:
     style: "default"
   - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ligature.jpg\" alt=\"LigaSure at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ligature-2.jpg\" alt=\"LigaSure at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
   - body: "<div class=\"w-embed\"><a class=\"button button-color-outline w-inline-block\" href=\"/request-an-appointment\" style=\"margin-bottom: 1em;\"><div>Schedule an Appointment</div></a></div>"
     style: "cta"

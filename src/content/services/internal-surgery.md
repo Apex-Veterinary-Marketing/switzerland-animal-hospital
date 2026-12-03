@@ -19,7 +19,7 @@ contentBlocks:
     style: "default"
   - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/internal-surgery.jpg\" alt=\"Internal Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
-  - body: ""
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/internal-surgery-2.jpg\" alt=\"Internal Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
     style: "default"
 faqs: []
 ---

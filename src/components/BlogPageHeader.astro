@@ -1,0 +1,21 @@
+---
+// The live .page-header banner (cover photo + title) used by the blog index
+// (cover = hero-blog-2-) and the blog category pages (cover = image-3). Assets are
+// the local copies in public/images/site.
+interface Props {
+  title: string;
+  h1Class?: string;
+  cover?: "blog" | "plain";
+}
+const { title, h1Class, cover = "plain" } = Astro.props;
+---
+
+<div class="page-header">
+  <div class="container w-container">
+    <div class="page-header-content"><h1 class={h1Class}>{title}</h1></div>
+  </div>
+  <div class="page-header-overlay"></div>
+  <img alt="" class="page-header-background-image" loading="lazy" src="/images/site/template-main-cover-image.jpg" />
+  <img alt="" class="hero-deco-desktop" height="56" loading="lazy" src="/images/site/double-oak-white.svg" width="300" />
+  <img alt="" class="hero-deco-mobile" height="56" loading="lazy" src="/images/site/double-oak-white.svg" width="300" />
+</div>

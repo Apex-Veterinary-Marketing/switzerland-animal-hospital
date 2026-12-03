@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/request-an-appointment (the live Webflow page). Markup: src/ported/pages/request-an-appointment.html,
+// made by scripts/port-home.py from client-docs/live/pages/request-an-appointment.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/request-an-appointment.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Request an Appointment | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Schedule your pet\u2019s next visit at Switzerland Animal Hospital with ease. Request an appointment online today and let our caring veterinary team provide the quality care your pet deserves."}
+  canonical={`${site.url}/request-an-appointment`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

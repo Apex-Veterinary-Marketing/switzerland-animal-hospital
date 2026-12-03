@@ -46,3 +46,7 @@ export async function unlinkScheduledArticles(html: string) {
   const link = new RegExp(`<a href="${base}/([a-z0-9-]+)/?"[^>]*>([\\s\\S]*?)</a>`, "g");
   return html.replace(link, (match, slug, text) => (live.has(slug) ? match : text));
 }
+
+// The post's rich-text body: the HTML the live Webflow post carried, kept as-is
+// (not run through the markdown renderer, which would re-wrap/escape it).
+export const postBodyHtml = (post: CollectionEntry<"blog">) => post.body ?? "";

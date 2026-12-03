@@ -1,0 +1,36 @@
+---
+// Live Webflow "when to see a vet" page (/when-to-see-a-vet/<slug>): the template src/templates/when-to-see-a-vet.html
+// filled from the committed entry in src/content/when-to-see-a-vet/<slug>.md. The live <title> is the site name for
+// all 16 pages (the CMS meta-title is not printed on the live page).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import template from "../../templates/when-to-see-a-vet.html?raw";
+import { getCollection } from "astro:content";
+import { visitPageHtml } from "../../lib/cms-page-render";
+import { getSiteInfo } from "../../lib/data/site";
+import { withTrackingPhone } from "../../lib/utils/phone";
+
+export async function getStaticPaths() {
+  const visits = await getCollection("whenToSeeAVet", (v) => !v.data.draft);
+  return visits.map((visit) => ({ params: { slug: visit.id }, props: { visit } }));
+}
+
+const { visit } = Astro.props;
+const site = await getSiteInfo();
+const html = visitPageHtml(template, {
+  h1: visit.data.h1,
+  pageCoverSrc: visit.data.pageCoverSrc,
+  imageSrc: visit.data.imageSrc,
+  imageSrcset: visit.data.imageSrcset,
+  body: visit.body ?? "",
+});
+---
+
+<BaseLayout
+  title={"Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={""}
+  canonical={`${site.url}/when-to-see-a-vet/${visit.id}`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

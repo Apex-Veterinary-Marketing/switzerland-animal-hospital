@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/appointment-policy (the live Webflow page). Markup: src/ported/pages/appointment-policy.html,
+// made by scripts/port-home.py from client-docs/live/pages/appointment-policy.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/appointment-policy.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Appointment Policy | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Read the appointment policy at Switzerland Animal Hospital. Learn about scheduling guidelines, cancellations, and how we ensure timely, quality care for every pet."}
+  canonical={`${site.url}/appointment-policy`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+// A plain <img> for a blog thumbnail, shaped like Webflow's (src only, no
+// width/height/srcset) but downscaled to `maxWidth` so 6000px originals aren't
+// shipped. No image => Webflow's empty-binding <img> (hidden by .w-dyn-bind-empty).
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  src?: ImageMetadata;
+  class: string;
+  maxWidth: number;
+}
+const { src, class: className, maxWidth } = Astro.props;
+const file = src ? await getImage({ src, width: Math.min(src.width, maxWidth) }) : undefined;
+---
+
+{file
+  ? <img alt="" class={className} loading="lazy" src={file.src} />
+  : <img alt="" class={`${className} w-dyn-bind-empty`} loading="lazy" />}

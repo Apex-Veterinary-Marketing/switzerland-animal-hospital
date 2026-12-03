@@ -13,6 +13,9 @@ const doctors = defineCollection({
       secondaryImage: image().optional(),
       showOnHome: z.boolean().default(false),
       imageAltText: z.string().optional(),
+      // CMS-page fields (scripts/migrate-cms-pages-content.py; src/lib/team-render.ts). /images/site/<file> paths.
+      imageSrc: z.string().optional(),
+      imageSrcset: z.string().optional(), // Webflow responsive variants of imageSrc
     }),
 });
 
@@ -25,6 +28,7 @@ const staff = defineCollection({
       image: image().optional(),
       bio: z.string().optional(), // rich text
       imageAltText: z.string().optional(),
+      imageSrc: z.string().optional(), // /images/site/<file> (CMS-page field, src/lib/team-render.ts)
     }),
   // NOTE: Staff's real Webflow schema is a strict subset of Doctors' — no
   // bioShort, no secondaryImage, no showOnHome. Don't assume the two are
@@ -51,12 +55,19 @@ const services = defineCollection({
     z.object({
       name: z.string(),
       customName: z.string().optional(),
+      // SERVICES CONTRACT (scripts/migrate-services-content.py, src/lib/service-render.ts). The fields below were
+      // added for the live replica; the image fields hold /images/site/<file> paths like the blog's cardImage.
+      draft: z.boolean().default(false), // true = CMS draft: no page, not on the index or category lists
+      showOnServicesIndex: z.boolean().default(true), // false = not listed on the live /services index
+      serviceIconSrc: z.string().optional(), // /images/site/<file> of the index and category icon
+      pageHeaderSrc: z.string().optional(), // /images/site/<file> of the service page header photo
       serviceIcon: image().optional(),
       pageHeaderImage: image().optional(),
       contentBlocks: z
         .array(
           z.object({
-            body: z.string(),
+            body: z.string(), // "" when the CMS slot is empty (the live page still prints that slot)
+            imageSrc: z.string().optional(), // /images/site/<file>
             image: image().optional(),
             // "cta": the closing booking block (body + the site's booking
             // button, no image). Standard service page (agency Webflow
@@ -81,6 +92,7 @@ const services = defineCollection({
         )
         .default([]),
       manualSchema: z.string().optional(),
+      order: z.number().optional(), // optional display order (ascending); services without one keep file order
     }),
 });
 
@@ -111,6 +123,12 @@ const blog = defineCollection({
       sources: z.array(z.object({ text: z.string(), url: z.string().url() })).default([]),
       featured: z.boolean().default(false),
       monthLabel: z.string().optional(), // legacy display override for the date
+      // Live-replica fields (optional additions, see scripts/migrate-blog-content.py):
+      displayDate: z.string().optional(), // YYYY-MM-DD printed on the live post and card
+      listOrder: z.number().optional(), // position in the live list (ascending); the CMS order
+      cardImage: z.string().optional(), // /images/site/<file> used by the card
+      headerImage: z.string().optional(), // /images/site/<file> of the post's header photo
+      headerSrcset: z.string().optional(), // Webflow responsive variants of headerImage
     }),
 });
 
@@ -134,12 +152,64 @@ const testimonials = defineCollection({
 export const SOCIAL_ICON_KEYS = ["linkedin", "facebook", "x", "instagram", "tiktok", "google"] as const;
 export type SocialIconKey = (typeof SOCIAL_ICON_KEYS)[number];
 
+// SOCIAL LINKS: the CMS export has 7 items; the 4 drafts have no link and are not shown anywhere (draft: true).
+// Only non-draft items with a link are used (getAllSocialLinks in src/lib/data/socialLinks.ts).
 const socialLinks = defineCollection({
   loader: glob({ pattern: "**/*.{md,json}", base: "./src/content/social-links" }),
   schema: z.object({
-    icon: z.enum(SOCIAL_ICON_KEYS),
-    link: z.string(),
+    name: z.string().optional(),
+    draft: z.boolean().default(false),
+    icon: z.enum(SOCIAL_ICON_KEYS).optional(),
+    link: z.string().optional(),
+    order: z.number().optional(), // live order (ascending)
   }),
 });
 
-export const collections = { doctors, staff, serviceCategories, blogCategories, services, blog, socialLinks, testimonials };
+// WHEN TO SEE A VET (CMS collection "when-to-see-a-vet"): one page per item at /when-to-see-a-vet/<slug>.
+// Body = the CMS content-block-1 (HTML) in the markdown body; the page title comes from metaTitle.
+const whenToSeeAVet = defineCollection({
+  loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/when-to-see-a-vet" }),
+  schema: z.object({
+    name: z.string(), // CMS name
+    h1: z.string(), // the page heading (banner and section)
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
+    draft: z.boolean().default(false),
+    pageCoverSrc: z.string().optional(), // /images/site/<file> of the header photo
+    imageSrc: z.string().optional(), // /images/site/<file> of the body photo
+    imageSrcset: z.string().optional(),
+  }),
+});
+
+// PRACTICE INFORMATION (CMS collection, one item): /practice-information/<slug>.
+const practiceInformation = defineCollection({
+  loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/practice-information" }),
+  schema: z.object({
+    name: z.string(),
+    phone: z.string(),
+    callTrackingNumber: z.string(), // the tel: link target (Twilio number)
+    email: z.string().optional(),
+    address: z.string(),
+    addressLine2: z.string().optional(),
+    addressLink: z.string(),
+    hoursHtml: z.string(), // rich text
+    mapEmbedLink: z.string(),
+    googleReviewsLink: z.string().optional(),
+    facebookReviewsLink: z.string().optional(),
+    yelpReviewLink: z.string().optional(),
+    mobileVet: z.boolean().default(false),
+  }),
+});
+
+export const collections = {
+  doctors,
+  staff,
+  serviceCategories,
+  blogCategories,
+  services,
+  blog,
+  socialLinks,
+  whenToSeeAVet,
+  practiceInformation,
+  testimonials,
+};

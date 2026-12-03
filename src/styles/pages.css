@@ -1,0 +1,3 @@
+/* Page-specific overrides for the ported inner pages (added as each page is rebuilt). */
+/* Education, Pet Gallery, Quality of Life: the live pages' own head <style> lets dropdown headers wrap (scripts/make-static-pages.py sets the class). */
+.page-wrap-dropdowns .w-dropdown-toggle { white-space: normal; word-wrap: break-word; }

@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/template/basic-setup (the live Webflow page). Markup: src/ported/pages/template/basic-setup.html,
+// made by scripts/port-home.py from client-docs/live/pages/template/basic-setup.html.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import html from "../../ported/pages/template/basic-setup.html?raw";
+import { getSiteInfo } from "../../lib/data/site";
+import { withTrackingPhone } from "../../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Data"}
+  titleTemplate="full"
+  description={""}
+  canonical={`${site.url}/template/basic-setup`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

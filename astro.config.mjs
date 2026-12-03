@@ -60,6 +60,17 @@ const singleSitemap = {
 
 export default defineConfig({
   site: siteUrl,
+  // Live URLs have no trailing slash and no .html: build each page as <route>.html so
+  // Cloudflare serves /services/surgery exactly as Webflow did (no redirects needed).
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  // Old Webflow URLs -> new URLs. Empty until the client's Webflow 301 export is in hand (launch prep).
+  // Webflow's own live 301s (checked with curl on the live site, 2026-12-02).
+  redirects: {
+    '/services/dogs/canine-wellness-checkups': '/services/pet-examinations-near-me',
+    // Live Webflow target is a CMS draft (404); retargeted to the live dentistry service (see client-docs/PROGRESS.md).
+    '/services/dental-care': '/services/dentistry',
+  },
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],

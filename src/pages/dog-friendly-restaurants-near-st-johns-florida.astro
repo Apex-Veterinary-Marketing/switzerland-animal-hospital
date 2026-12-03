@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/dog-friendly-restaurants-near-st-johns-florida (the live Webflow page). Markup: src/ported/pages/dog-friendly-restaurants-near-st-johns-florida.html,
+// made by scripts/port-home.py from client-docs/live/pages/dog-friendly-restaurants-near-st-johns-florida.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/dog-friendly-restaurants-near-st-johns-florida.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Dog Friendly Restaurants Near St. Johns, Northeast Florida | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Find top dog-friendly restaurants near St. Johns, Northeast Florida with Switzerland Animal Hospital. Enjoy dining spots where pets are welcome and cared for."}
+  canonical={`${site.url}/dog-friendly-restaurants-near-st-johns-florida`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

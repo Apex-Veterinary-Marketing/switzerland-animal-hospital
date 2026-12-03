@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/pet-loss-counseling (the live Webflow page). Markup: src/ported/pages/pet-loss-counseling.html,
+// made by scripts/port-home.py from client-docs/live/pages/pet-loss-counseling.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/pet-loss-counseling.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Pet Loss Counseling | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Switzerland Animal Hospital offers compassionate pet loss counseling to support you through grief and help you honor your pet\u2019s memory."}
+  canonical={`${site.url}/pet-loss-counseling`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

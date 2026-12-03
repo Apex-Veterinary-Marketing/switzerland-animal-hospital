@@ -1,20 +1,20 @@
 ---
-// Generic forms hub — no dedicated "forms list" collection exists in
-// Skeleton's content model, so this ships as a single-form placeholder
-// page (New Patient Form) an AI/dev extends with more embeds per client
-// as needed. See Skeleton-Build-Spec.md §8.
+// Exact replica of https://www.switzerlandanimalhospital.com/online-forms (the live Webflow page). Markup: src/ported/pages/online-forms.html,
+// made by scripts/port-home.py from client-docs/live/pages/online-forms.html.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../components/PageHeaderBanner.astro";
-import GravityFormEmbed from "../components/GravityFormEmbed.astro";
+import html from "../ported/pages/online-forms.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
 ---
 
-<BaseLayout title="Online Forms" description="New patient and other online forms.">
-  <PageHeaderBanner heading="Online Forms" />
-  <div class="page-section">
-    <GravityFormEmbed formId="new-patient" context="general-info" heading="New Patient Form" />
-  </div>
+<BaseLayout
+  title={"Our Online Forms | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Searching for a \"vet near me\"?  Switzerland Animal Hospital In Saint Johns, FL, Strives To Provide You With A Variety Of Forms That Can Simplify Caring For Your Pet."}
+  canonical={`${site.url}/online-forms`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
 </BaseLayout>
-
-<style>
-  .page-section { max-width: 40rem; margin-inline: auto; padding: var(--space-xl) var(--space-md); }
-</style>

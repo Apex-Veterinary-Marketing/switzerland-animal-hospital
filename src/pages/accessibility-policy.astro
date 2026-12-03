@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/accessibility-policy (the live Webflow page). Markup: src/ported/pages/accessibility-policy.html,
+// made by scripts/port-home.py from client-docs/live/pages/accessibility-policy.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/accessibility-policy.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Accessibility Policy | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Review the Accessibility Policy of Switzerland Animal Hospital to learn how we ensure our website and services are inclusive and accessible to all clients."}
+  canonical={`${site.url}/accessibility-policy`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

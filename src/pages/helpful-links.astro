@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/helpful-links (the live Webflow page). Markup: src/ported/pages/helpful-links.html,
+// made by scripts/port-home.py from client-docs/live/pages/helpful-links.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/helpful-links.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Helpful Links | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Access helpful links and resources from Switzerland Animal Hospital. Find trusted information to support your pet\u2019s health, care, and wellness."}
+  canonical={`${site.url}/helpful-links`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

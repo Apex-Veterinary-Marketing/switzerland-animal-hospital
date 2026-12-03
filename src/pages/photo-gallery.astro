@@ -1,19 +1,20 @@
 ---
-// Placeholder — no dedicated gallery/images collection exists in
-// Skeleton's content model yet (out of scope per Skeleton-Build-Spec.md
-// §13). Real client photos get added per-build.
+// Exact replica of https://www.switzerlandanimalhospital.com/photo-gallery (the live Webflow page). Markup: src/ported/pages/photo-gallery.html,
+// made by scripts/port-home.py from client-docs/live/pages/photo-gallery.html.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../components/PageHeaderBanner.astro";
-import bannerGeneric from "../assets/banner-generic.png";
+import html from "../ported/pages/photo-gallery.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
 ---
 
-<BaseLayout title="Photo Gallery" description="A look inside our practice.">
-  <PageHeaderBanner heading="Photo Gallery" image={bannerGeneric} />
-  <div class="page-section">
-    <p>Gallery images go here — replace with real client photos per build.</p>
-  </div>
+<BaseLayout
+  title={"Clinic Photos Of Our Veterinary Clinic In Saint Johns, FL"}
+  titleTemplate="full"
+  description={"Check Out Our Veterinary Hospital In Saint Johns, FL. Immerse yourself in the inviting ambiance of our physical space dedicated to providing top-notch care for your pets. Call or visit us today!"}
+  canonical={`${site.url}/photo-gallery`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
 </BaseLayout>
-
-<style>
-  .page-section { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); }
-</style>

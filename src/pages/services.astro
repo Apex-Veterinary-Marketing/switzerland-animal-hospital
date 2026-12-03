@@ -1,0 +1,23 @@
+---
+// Live Webflow services index (/services). Rendered from the committed services (src/content/services) with the
+// template src/templates/service-list.html; the listed services are the ones with showOnServicesIndex (see src/lib/service-render.ts).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import template from "../templates/service-list.html?raw";
+import { liveServices, serviceListHtml } from "../lib/service-render";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+const services = (await liveServices()).filter((s) => s.data.showOnServicesIndex);
+const html = serviceListHtml(template, "Veterinary Services", services, "index");
+---
+
+<BaseLayout
+  title={"Our Services I Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Dr. Michael Bredehoeft Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."}
+  canonical={`${site.url}/services`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

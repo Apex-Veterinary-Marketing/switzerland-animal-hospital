@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/anesthesia-consent-form (the live Webflow page). Markup: src/ported/pages/anesthesia-consent-form.html,
+// made by scripts/port-home.py from client-docs/live/pages/anesthesia-consent-form.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/anesthesia-consent-form.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Anesthesia Consent Form | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Fill out the Anesthesia Consent Form for Switzerland Animal Hospital to ensure your pet\u2019s safety during procedures. Provide essential details for our veterinary team in advance."}
+  canonical={`${site.url}/anesthesia-consent-form`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

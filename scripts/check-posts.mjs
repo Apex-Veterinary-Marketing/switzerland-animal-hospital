@@ -25,6 +25,8 @@ const ids = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.
 const categories = new Set(ids("src/content/blog-categories"));
 const doctors = new Set(ids("src/content/doctors"));
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// Live URLs that must stay as they are (a 301 would change the live address). Keep the file name as it is.
+const LEGACY_SLUGS = new Set(["easing-dog-motion-sickness-why-some-dogs-get-motion-sickness--and-what-you-can-do-about-it"]);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // ---- 1. Structure (identical in every site; see docs/BLOG-POST-CONTRACT.md) ----
@@ -57,7 +59,7 @@ for (const f of files) {
   const slug = f.replace(/\.mdx?$/, "");
   const err = (m) => errors.push(`${file}: ${m}`);
   const warn = (m) => warnings.push(`${file}: ${m}`);
-  if (!SLUG.test(slug)) err(`file name must be the slug: lowercase letters, digits and single hyphens (got "${slug}")`);
+  if (!SLUG.test(slug) && !LEGACY_SLUGS.has(slug)) err(`file name must be the slug: lowercase letters, digits and single hyphens (got "${slug}")`);
 
   const src = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
   const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);

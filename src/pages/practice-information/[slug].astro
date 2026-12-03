@@ -1,0 +1,32 @@
+---
+// Live Webflow practice information page (/practice-information/<slug>): the template
+// src/templates/practice-information.html filled from src/content/practice-information/<slug>.md. The "Follow Us"
+// links come from the socialLinks collection (the live, non-draft links, in the live order).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import template from "../../templates/practice-information.html?raw";
+import { getCollection } from "astro:content";
+import { practicePageHtml } from "../../lib/cms-page-render";
+import { getAllSocialLinks } from "../../lib/data/socialLinks";
+import { getSiteInfo } from "../../lib/data/site";
+import { withTrackingPhone } from "../../lib/utils/phone";
+
+export async function getStaticPaths() {
+  const items = await getCollection("practiceInformation");
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const site = await getSiteInfo();
+const socials = await getAllSocialLinks();
+const html = practicePageHtml(template, item.data, socials.map((s) => s.data));
+---
+
+<BaseLayout
+  title={"Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={""}
+  canonical={`${site.url}/practice-information/${item.id}`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

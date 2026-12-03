@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/medical-admission-form (the live Webflow page). Markup: src/ported/pages/medical-admission-form.html,
+// made by scripts/port-home.py from client-docs/live/pages/medical-admission-form.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/medical-admission-form.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Medical Admission Form | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Complete the Medical Admission Form for Switzerland Animal Hospital online. Provide important details about your pet\u2019s health to ensure safe, personalized veterinary care."}
+  canonical={`${site.url}/medical-admission-form`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

@@ -1,0 +1,325 @@
+/*
+ * SITE STYLES — Switzerland Animal Hospital.
+ *
+ * The site is an exact replica of the client's Webflow build
+ * (www.switzerlandanimalhospital.com). Its stylesheet is ported by
+ * scripts/port-webflow-css.mjs into webflow.css (generated; don't edit).
+ * This file holds what that stylesheet can't:
+ *   1. the site's own custom code (the <head> <style> in Webflow's site settings)
+ *   2. the effects the live site gets from Webflow interactions (IX2) and
+ *      webflow.js — inline styles set by script there, CSS/JS here.
+ * Breakpoints are Webflow's (991 / 767 / 479).
+ */
+
+/* ---------- 1. Webflow site custom code (head) ---------- */
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-smooth: always;
+}
+/* header mobile call button fix */
+.nav-call-desktop .button {
+  padding: 0.5em 0;
+  font-size: 1.125em;
+}
+.nav-actions-contact-mobile .button {
+  padding: 1em 1em;
+  font-size: 0.9em;
+}
+iframe { border: none !important; }
+.no-scroll { overflow: hidden; }
+/* custom bullets (head custom code) */
+.services-content-rt ul, .content-rt ul { padding-left: 0.5em; list-style: none; }
+.services-content-rt ul li, .content-rt ul li { position: relative; padding-left: 2em; list-style: none; vertical-align: top; margin-top: 1em; margin-bottom: 1em; }
+.services-content-rt ul li::before, .content-rt ul li::before {
+  content: url("/images/site/bullet-paw.svg");
+  position: absolute; top: -0.375em; bottom: auto; left: 0; right: auto; font-weight: bold; font-size: 2em; width: 0.6em;
+}
+/* UserWay widget position (site footer custom code) */
+body .uwy.userway_p1 .userway_buttons_wrapper {
+  top: auto !important;
+  right: auto !important;
+  left: 4.5em !important;
+  bottom: 1.25em !important;
+}
+@media only screen and (min-width: 200px) and (max-width: 1080px) {
+  body .uwy.userway_p1 .userway_buttons_wrapper {
+    top: auto !important;
+    right: -2em !important;
+    left: auto !important;
+    bottom: 18px !important;
+  }
+}
+
+/* ---------- 2. Interactions ---------- */
+/* Webflow dropdowns carry data-hover="false"; the Skeleton motion layer's [data-hover] utility must not apply to them. */
+.w-dropdown[data-hover] { transition: none; }
+
+/* Dropdown menus (webflow.js: w-dropdown-list.w--open shows the list). */
+.w-dropdown-toggle, .w-nav-button, .menu-button { cursor: pointer; }
+
+/* "How'd we do?" widget: decorations rest hidden and fly in from below on hover (a-7 / a-8 / a-14 / a-15). */
+@media screen and (min-width: 992px) {
+  .rm-option-deco-1, .rm-option-deco-2, .rm-option-deco-3 { opacity: 0; transition: opacity var(--motion-duration-ix-out) var(--ix-ease-default); }
+  .rm-options-link-block:hover .rm-option-deco-1 { opacity: 1; animation: rm-deco-1 var(--motion-duration-ix-lift) var(--ix-ease-default) both; }
+  .rm-options-link-block:hover .rm-option-deco-2 { opacity: 1; animation: rm-deco-2 var(--motion-duration-ix-lift) var(--ix-ease-default) both; }
+  .rm-options-link-block:hover .rm-option-deco-3 { opacity: 1; animation: rm-deco-3 var(--motion-duration-ix-lift) var(--ix-ease-default) both; }
+}
+@keyframes rm-deco-1 { from { opacity: 0; transform: translate(40px, 48px); } to { opacity: 1; transform: none; } }
+@keyframes rm-deco-2 { from { opacity: 0; transform: translate(0, 48px); } to { opacity: 1; transform: none; } }
+@keyframes rm-deco-3 { from { opacity: 0; transform: translate(-32px, 48px); } to { opacity: 1; transform: none; } }
+/* "How'd we do?" thank-you screens start transparent (IX2 initial state) and fade in. */
+.rm-content._2, .rm-content._3 { opacity: 0; }
+
+/* ---- Interactions ported from the V2.5 reference
+/* ---------- Scroll-in slides (Webflow slideIn* presets) ----------
+   The skeleton motion layer (data-reveal) with the presets' 100px travel,
+   1s, outQuart. */
+.ix { --motion-distance: var(--ix-distance); --motion-duration-reveal: var(--ix-duration); --motion-ease-out: var(--ix-ease); }
+/* Some slides only run at larger sizes on the live site (IX2 breakpoints). */
+@media screen and (max-width: 991px) {
+  .motion-ready [data-reveal][data-reveal-media="desktop"] { opacity: 1; transform: none; transition: none; }
+}
+@media screen and (max-width: 767px) {
+  .motion-ready [data-reveal][data-reveal-media="tablet-up"] { opacity: 1; transform: none; transition: none; }
+}
+/* Page-header tint fades away 400ms after load (IX2 fadeOut preset). */
+.page-header-fade-out-block, .page-header-fade-out-block-2 { animation: ix-fade-out var(--ix-duration) var(--ix-ease-in-quart) var(--ix-fade-delay) both; pointer-events: none; }
+@keyframes ix-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- Hover effects (IX2) ---------- */
+/* Section-heading accent line: 20% wide, grows to 50% on hover (a-28/a-29). */
+[data-line-hover] .color-line { width: 20%; transition: width var(--motion-duration-ix-out) var(--ix-ease-default); }
+[data-line-hover]:hover .color-line { width: 50%; transition-duration: var(--motion-duration-ix-line); }
+/* Photo collage: zoom to 112.5% on hover (a-2/a-3). */
+.office-gallery-thumbnail { transition: transform var(--motion-duration-ix-out) var(--ix-ease-default); }
+.office-gallery-lightbox:hover .office-gallery-thumbnail { transform: scale(1.125); }
+
+/* ---------- Footer accordions (phones; a-54/a-55) ---------- */
+.accordion-content-footer { display: none; }
+.accordion-trigger.is-open > .accordion-content-footer { display: block; }
+.accordion-header-footer { cursor: pointer; }
+.accordion-header-footer .accordion-icon { transition: transform var(--motion-duration-ix-out) var(--ix-ease-default); }
+.accordion-trigger.is-open .accordion-icon { transform: rotate(180deg); }
+
+/* ---------- Testimonial slider (Webflow w-slider, data-duration 500) ---------- */
+.w-slider-mask .w-slide { transition: transform var(--motion-duration-slider) var(--motion-ease-slider); }
+
+/* ---------- Review widget ---------- */
+.rm-wrapper.main { display: none; }
+
+/* ---- Header and menus (V2.5 reference) ---- */
+/* ---------- Header: transparent over the hero → white on scroll ----------
+   Webflow a-25 (desktop) / a-34 (tablet & phone) interpolate these values
+   over the first 2% of page scroll; Header's script sets --header-mix
+   (0 → 1) on .header. Inline styles win on the live site, hence the
+   specificity here. */
+.header {
+  --hdr-fg: color-mix(in srgb, var(--text) calc(var(--header-mix) * 100%), var(--white));
+  --hdr-line: color-mix(in srgb, var(--main) calc(var(--header-mix) * 100%), var(--white));
+}
+html .header .navbar { background-color: color-mix(in srgb, var(--white) calc(var(--header-mix) * 100%), transparent); }
+html .header .logo-white { opacity: calc(1 - var(--header-mix)); }
+html .header .logo { opacity: var(--header-mix); }
+html .header .practice-info-navbar { color: var(--hdr-fg); }
+html .header .nav-actions-top { border-color: var(--hdr-fg); }
+/* The icon SVGs have no fill of their own, so they default to black; follow
+   the header colour instead (white over the hero, dark once scrolled). */
+html .header .header-icon svg { fill: currentColor; }
+html .header .line-animation-navbar { background-color: var(--hdr-line); }
+@media screen and (min-width: 992px) {
+  html .header .header-icon,
+  html .header .nav-link { color: var(--hdr-fg); }
+}
+@media screen and (max-width: 991px) {
+  html .header .header-icon.phone-icon { color: var(--hdr-fg); }
+  html .header .nav-link { color: var(--text); }
+  /* Phone hamburger bars: white at the top, then the live scrolled colour. Homepage: #345fa8 (literal from live, not a
+     palette token); inner pages: the text colour (live computed rgb(51, 51, 51)). */
+  html .header .new-icon { color: color-mix(in srgb, var(--text) calc(var(--header-mix) * 100%), var(--white)); }
+  html .header[data-home-header] .new-icon { color: color-mix(in srgb, #345fa8 calc(var(--header-mix) * 100%), var(--white)); }
+}
+
+/* ---------- Header menus ----------
+   Desktop: hovering a menu item grows its underline (a-23, 400ms; shrinks
+   back in 500ms, a-24) and fades/slides its dropdown in (500ms); leaving
+   hides the dropdown at once. Tablet/phone: a tap opens it (a-23 on click),
+   a second tap closes it (a-44). Service sub-menus open on click (a-57/58). */
+.line-animation-navbar { width: 0; transition: width var(--motion-duration-ix-out) var(--ix-ease-default); }
+@media screen and (min-width: 992px) {
+  .dropdown-list.w-dropdown-list { opacity: 0; transform: translateY(12px); }
+}
+@keyframes wf-dropdown-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(1px); }
+}
+@media screen and (min-width: 992px) {
+  .line-animation-block:hover > .line-animation-navbar { width: 100%; transition-duration: var(--motion-duration-ix); }
+  .line-animation-block:hover .dropdown-list.w-dropdown-list {
+    display: block;
+    opacity: 1;
+    transform: translateY(1px);
+    animation: wf-dropdown-in var(--motion-duration-ix-out) var(--ix-ease-default);
+  }
+}
+@media screen and (max-width: 991px) {
+  /* Home and Contact keep their hover underline at every size, like the live site. */
+  .line-animation-block:hover > a.nav-link + .line-animation-navbar,
+  .line-animation-block.is-touched > .line-animation-navbar { width: 100%; transition-duration: var(--motion-duration-ix); }
+  .line-animation-block.is-open .dropdown-list.w-dropdown-list {
+    display: block;
+    opacity: 1;
+    transform: translateY(1px);
+    animation: wf-dropdown-in var(--motion-duration-ix-out) var(--ix-ease-default);
+  }
+}
+.dropdown-list-2.w-dropdown-list { display: none; }
+.dropdown-l2-wrapper.w--open > .dropdown-list-2.w-dropdown-list { display: block; }
+.w-dropdown-toggle, .w-nav-button { cursor: pointer; }
+
+/* Mobile menu panel: webflow.js moves the menu into a .w-nav-overlay and
+   slides it down (data-animation="default", 400ms ease). */
+.w-nav-overlay [data-nav-menu-open] { transition: transform var(--motion-duration-ix) var(--ix-ease-default); }
+
+
+
+/* Review widget closed state (live: opacity 0 until the How'd we do trigger opens it). */
+.rm-wrapper.main { opacity: 0; }
+
+/* Page-header titles: live's IX2 sets an identity transform on .page-header-content, which composites the title
+   (greyscale text anti-aliasing). Without it the local title gets subpixel colour fringes. */
+.page-header-content { transform: translate3d(0, 0, 0); transform-style: preserve-3d; }
+
+/* Practice-information header (live: no IX2 instances on that page, so nothing scrolls): both logos stay at
+   their CSS defaults (opacity 1), the navbar stays transparent and the phone hamburger stays white. */
+html .header[data-header-static] .logo-white,
+html .header[data-header-static] .logo { opacity: 1; }
+html .header[data-header-static] .navbar { background-color: transparent; }
+@media screen and (max-width: 991px) {
+  html .header[data-header-static] .new-icon { color: var(--white); }
+  /* Live menu link colour on this page (computed rgb(253, 239, 169) at 390; a literal, not a palette token). */
+  html .header[data-header-static] .nav-link { color: #fdefa9; }
+}
+
+/* Homepage header (live a-80, phones and tablets): the white logo stays hidden; the colour logo fades in on scroll with --header-mix. */
+@media screen and (max-width: 991px) {
+  html .header[data-home-header] .logo-white { opacity: 0; }
+}
+
+/* ---- Live site-wide custom CSS (Webflow head <style> blocks, copied; assets localised) ---- */
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; 
+  font-smooth: always;
+  }
+  /* HEADER MOBILE CALL BUTTON FIX*/
+  .nav-call-desktop .button {
+    padding:.5em 0;
+
+    font-size:1.125em;
+  }
+  .nav-actions-contact-mobile .button{
+    padding:1em 1em;
+    font-size:.9em;
+  }
+  
+  /* CUSTOM BULLETS */
+  .services-content-rt ul, .content-rt ul {
+    padding-left: .5em;
+	list-style: none;
+  }
+  .services-content-rt ul li, .content-rt ul li {
+ 	position: relative;
+    padding-left: 2em;
+    list-style: none;         
+    vertical-align: top;      
+    margin-top:1em;
+    margin-bottom:1em;
+  }
+  .services-content-rt ul li:before, .content-rt ul li:before {
+      content: url('/images/site/paw-1-swit.svg');
+      position: absolute;
+      top: -0.375em;
+      bottom: auto;
+      left: 0;
+      right: auto;
+      font-weight: bold;
+      font-size: 2em;
+      width:.6em;
+  }
+
+  .services-content-rt ul li:nth-child(odd)::before , .content-rt ul li:nth-child(odd)::before {
+      content: url('/images/site/paw-2-swit.svg');
+  }
+  
+    /* CUSTOM BULLETS */
+  .pet-loss-counseling-content-rt ul, .content-rt ul {
+    padding-left: .5em;
+	list-style: none;
+  }
+  .pet-loss-counseling-content-rt ul li, .content-rt ul li {
+ 	position: relative;
+    padding-left: 2em;
+    list-style: none;         
+    vertical-align: top;      
+    margin-top:1em;
+    margin-bottom:1em;
+  }
+  .pet-loss-counseling-content-rt ul li:before, .content-rt ul li:before {
+      content: url('/images/site/paw-1-swit.svg');
+      position: absolute;
+      top: -0.375em;
+      bottom: auto;
+      left: 0;
+      right: auto;
+      font-weight: bold;
+      font-size: 2em;
+      width:.6em;
+  }
+
+  .pet-loss-counseling-content-rt ul li:nth-child(odd)::before , .content-rt ul li:nth-child(odd)::before {
+      content: url('/images/site/paw-2-swit.svg');
+  }
+  /*USERWAY*/ 
+ /* body .uwy.userway_p1 .uai {
+    top: auto!important;
+    right: auto!important;
+    left: 4.5em!important;
+    bottom: 1.25em!important;
+	}
+
+    @media only screen 
+        and (min-width : 200px) 
+        and (max-width : 767px)  {
+        body .uwy.userway_p1 .uai {
+          top: auto!important;
+          right: -2em!important;
+          left: auto!important;
+          bottom: 1em!important;
+                }
+        } */
+    
+
+body .uwy.userway_p1 .userway_buttons_wrapper {
+    top: auto!important;
+    right: auto!important;
+    left: 4.5em!important;
+    bottom: 1.25em!important;
+}
+
+@media only screen 
+    and (min-width : 200px) 
+    and (max-width : 1024px)  {
+    body .uwy.userway_p1 .userway_buttons_wrapper {
+      top: auto!important;
+      right: -2em!important;
+      left: auto!important;
+      bottom: 18px!important;
+			}
+    }
+
+/* Photo gallery hover (live IX a-2 / a-3): the overlay rests at opacity 0 and shows on hover, 500ms. */
+.office-gallery-lightbox-overlay { opacity: 0; transition: opacity var(--motion-duration-ix-out) var(--motion-ease); }
+.office-gallery-lightbox:hover .office-gallery-lightbox-overlay { opacity: 1; }
+/* Gallery thumbnails keep Webflow's 242x181 height attribute (the global img reset above would shrink them). */
+img.office-gallery-thumbnail { height: 181px; }

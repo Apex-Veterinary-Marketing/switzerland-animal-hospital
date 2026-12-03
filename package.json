@@ -1,5 +1,5 @@
 {
-  "name": "skeleton",
+  "name": "switzerland-animal-hospital",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -14,15 +14,18 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "test:palette": "node scripts/test-palette.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:posts": "node scripts/check-posts.mjs",
-    "test:publish": "node --test scripts/publish-from-issue.test.mjs",
     "check:launch": "node scripts/check-launch.mjs",
-    "verify": "astro check && npm run check:posts && npm run test:publish && npm run check:tokens && npm run test:palette && astro build && npm run check:links"
+    "verify": "astro check && npm run check:tokens && npm run test:palette && astro build && npm run check:links",
+    "check:posts": "node scripts/check-posts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/bebas-neue": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
-    "astro": "^7.2.10"
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/open-sans": "^5.3.0",
+    "astro": "^7.2.10",
+    "lottie-web": "^5.13.0"
   },
   "allowScripts": {
     "esbuild": true

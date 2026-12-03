@@ -1,0 +1,26 @@
+---
+// One live-markup blog card (.blog-posts-card). Used by the blog listing,
+// the category pages and the "Our Latest Stories" row of every post.
+import type { CollectionEntry } from "astro:content";
+import BlogImage from "./BlogImage.astro";
+import { postHref } from "../lib/data/blog";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  /** The date text the live card prints; empty renders Webflow's empty binding. */
+  date?: string;
+}
+const { post, date = "" } = Astro.props;
+---
+
+<div class="blog-posts-card w-dyn-item" role="listitem">
+  <a class="blog-post-wrapper w-inline-block" href={postHref(post)}>
+    <BlogImage src={post.data.postThumbnail} class="blog-post-image" maxWidth={1000} />
+    <div class="card-content">
+      {date ? <div class="blog-post-date">{date}</div> : <div class="blog-post-date w-dyn-bind-empty"></div>}
+      <h2 class="blog-post-title">{post.data.name}</h2>
+      <p>{post.data.postSummary}</p>
+      <div class="read-more-wrap"><div class="read-more-link">Read More →</div></div>
+    </div>
+  </a>
+</div>

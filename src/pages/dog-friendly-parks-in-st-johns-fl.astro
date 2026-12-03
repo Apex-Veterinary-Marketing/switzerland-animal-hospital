@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/dog-friendly-parks-in-st-johns-fl (the live Webflow page). Markup: src/ported/pages/dog-friendly-parks-in-st-johns-fl.html,
+// made by scripts/port-home.py from client-docs/live/pages/dog-friendly-parks-in-st-johns-fl.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/dog-friendly-parks-in-st-johns-fl.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Dog Friendly Parks in St. Johns, FL | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Discover the best dog-friendly parks in St. Johns, FL with Switzerland Animal Hospital. Explore safe outdoor spaces where your pup can play, exercise, and socialize while staying healthy and happy."}
+  canonical={`${site.url}/dog-friendly-parks-in-st-johns-fl`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

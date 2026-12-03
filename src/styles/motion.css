@@ -57,6 +57,24 @@
 /* Controller never booted (JS error, blocked script): show everything. */
 .motion-failsafe [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 
+/* ---- 4. Live IX2 scroll entrances --------------------------------------
+   Start state and timing of the live presets (slideInBottom/Left/Right: 100px slide + fade in; shrinkIn: 1.25x).
+   MotionLayer sets data-ix-entrance and --ix-delay from src/data/ix2-entrances.json; it adds .is-ix-go on entry.
+   Durations and easing come from --motion-duration-ix-slide and --ix-ease-out-quart (tokens.css). */
+.motion-ready [data-ix-entrance="bottom"] { --ix-from: translate3d(0, 100px, 0); }
+.motion-ready [data-ix-entrance="left"] { --ix-from: translate3d(-100px, 0, 0); }
+.motion-ready [data-ix-entrance="right"] { --ix-from: translate3d(100px, 0, 0); }
+.motion-ready [data-ix-entrance="shrink"] { --ix-from: scale(1.25); }
+.motion-ready [data-ix-entrance]:not(.is-ix-go) { opacity: 0; transform: var(--ix-from); }
+.motion-ready [data-ix-entrance].is-ix-go {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-duration-ix-slide) var(--ix-ease-out-quart) var(--ix-delay, 0ms),
+    transform var(--motion-duration-ix-slide) var(--ix-ease-out-quart) var(--ix-delay, 0ms);
+}
+.motion-failsafe [data-ix-entrance] { opacity: 1 !important; transform: none !important; transition: none !important; }
+
 /* ---- 2. Hover / focus utilities (pointer devices only) ------------------ */
 @media (hover: hover) {
   [data-hover] {

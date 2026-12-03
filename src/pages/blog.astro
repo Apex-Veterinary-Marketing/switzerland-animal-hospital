@@ -1,0 +1,24 @@
+---
+// Live Webflow blog index (/blog). Rendered from committed posts (src/content/blog) with the template
+// src/templates/blog-list.html. The 5 live list pages (?3466fc2e_page=1..5, two posts each) are all in
+// the document with [hidden] except the one the query names; see listingHtml in src/lib/blog-render.ts.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import template from "../templates/blog-list.html?raw";
+import { listingHtml, LISTING_SCRIPT } from "../lib/blog-render";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+const html = await listingHtml(template);
+---
+
+<BaseLayout
+  title={"News | The Latest in Vet Care in Saint Johns, FL | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Stay Updated With The Latest News And Information In Veterinary Care In Saint Johns, FL | Switzerland Animal Hospital. We Make Sure You're In The Know With Relevant And Informative Articles!"}
+  canonical={`${site.url}/blog`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+  <script is:inline set:html={LISTING_SCRIPT}></script>
+</BaseLayout>

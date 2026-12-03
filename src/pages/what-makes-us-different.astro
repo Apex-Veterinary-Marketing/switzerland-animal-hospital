@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/what-makes-us-different (the live Webflow page). Markup: src/ported/pages/what-makes-us-different.html,
+// made by scripts/port-home.py from client-docs/live/pages/what-makes-us-different.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/what-makes-us-different.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"What Makes Us Different | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"CO2 laser surgery since 1994, LigaSure vessel sealing, cryosurgery, K-Laser therapy, and AAHA-accredited dental care \u2014 technology most general practices don't offer."}
+  canonical={`${site.url}/what-makes-us-different`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

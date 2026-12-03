@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/payment-policy (the live Webflow page). Markup: src/ported/pages/payment-policy.html,
+// made by scripts/port-home.py from client-docs/live/pages/payment-policy.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/payment-policy.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Payment Policy | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Review the payment policy at Switzerland Animal Hospital. Learn about accepted payment methods and guidelines to make your pet\u2019s veterinary care convenient and stress-free."}
+  canonical={`${site.url}/payment-policy`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

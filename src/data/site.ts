@@ -56,6 +56,8 @@ export interface SiteInfo {
   footerAbout?: string; // ~160-char practice blurb, Footer's About Us column
   cityState?: string; // "[CITY, ST]" display string
   googleWidgetId?: string;
+  gtmId?: string; // Google Tag Manager container id (rendered by GoogleTagManager.astro); from the live site's head custom code
+  metaPixelId?: string; // Meta (Facebook) Pixel id, from the live site's head custom code
   // UserWay accessibility-widget account id. Optional override only — leave
   // unset to use the agency's own company-wide account (E6izlREqK3, baked
   // into AccessibilityWidget.astro as the default); set this only if a
@@ -76,36 +78,36 @@ export interface SiteInfo {
   businessSchemaType?: string | string[];
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Imported from the live Webflow site (Practice Information record + head custom code).
+// Raw source: client-docs/webflow/practice-information.json (gitignored).
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
+  practiceName: "Switzerland Animal Hospital",
+  // Visible number; every tel: link dials callTrackingNumber (the live site's call-tracking line).
+  phoneNumber: "(904) 287-2527",
+  callTrackingNumber: "+19048305156",
+  email: "switzanimalhospital@gmail.com",
+  address: "1430 State Rd 13 N,",
+  addressLine2: "Saint Johns, FL 32259",
+  addressLocality: "Saint Johns",
+  addressRegion: "FL",
+  postalCode: "32259",
+  cityState: "Saint Johns, FL",
+  addressLink: "https://maps.app.goo.gl/5eBP862uUNVqQbbo7",
+  mobileVet: false,
   bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  bookingLabel: "Book Appointment",
+  hours: "<p>Mon - Fri 7:30 AM -&nbsp; 6 PM<br>Sat 7:30 AM - 12 PM</p>",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:30", closes: "18:00" },
+    { dayOfWeek: ["Saturday"], opens: "07:30", closes: "12:00" },
+  ],
+  mapEmbedLink: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.0456795131586!2d-81.63163242465316!3d30.09287807489923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e5ce3c3889bcdf%3A0x8dbc66dd8cb1bf1a!2sSwitzerland%20Animal%20Hospital!5e0!3m2!1sen!2sus!4v1755113651550!5m2!1sen!2sus",
+  googleReviewsLink: "https://maps.app.goo.gl/GzzYwLxEtPL7jpww7",
+  facebookReviewsLink: "https://www.facebook.com/switzerlandanimalhospital/reviews",
+  yelpReviewLink: "https://www.yelp.com/biz/switzerland-animal-hospital-st-johns",
+  googleWidgetId: "ChIJ37yJODzO5YgRGr-xjN1mvI0",
+  gtmId: "GTM-N597DXHV",
+  url: "https://www.switzerlandanimalhospital.com",
+  logoColor: "/images/site/sah-logo.png",
+  logoWhite: "/images/site/sah-logo--white.png",
 };

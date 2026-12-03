@@ -1,0 +1,45 @@
+---
+// Cherry payment-estimator widget — the same snippet the live Webflow site has
+// in its custom code (floating estimator, bottom-right). Third-party; loads on
+// every page, as on the live site. Values copied from the live homepage.
+---
+
+<script is:inline>
+  (function (w, d, s, o, f, js, fjs) {
+    w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments); };
+    (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
+    js.id = o;
+    js.src = f;
+    js.async = 1;
+    fjs.parentNode.insertBefore(js, fjs);
+  })(window, document, "script", "_hw", "https://files.withcherry.com/widgets/widget.js");
+  _hw("init", {
+    debug: false,
+    variables: {
+      slug: "switzerland-animal-hospital",
+      name: "Switzerland Animal Hospital",
+      images: [36],
+      customLogo: "",
+      defaultPurchaseAmount: 750,
+      customImage: "",
+      imageCategory: "veterinary",
+      language: "en",
+    },
+    styles: {
+      primaryColor: "#9f8919",
+      secondaryColor: "#9f891910",
+      fontFamily: "Montserrat",
+      headerFontFamily: "Montserrat",
+      floatingEstimator: {
+        position: "bottom-right",
+        offset: { x: "0px", y: "0px" },
+        zIndex: 9999,
+        ctaFontFamily: "Montserrat",
+        bodyFontFamily: "Montserrat",
+        ctaColor: "#9f8919",
+        ctaTextColor: "#FFFFFF",
+      },
+    },
+  }, ["floatingEstimator"]);
+</script>
+<div id="floatingEstimator"></div>

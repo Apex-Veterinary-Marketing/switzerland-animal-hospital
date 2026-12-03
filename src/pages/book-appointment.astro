@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/book-appointment (the live Webflow page). Markup: src/ported/pages/book-appointment.html,
+// made by scripts/port-home.py from client-docs/live/pages/book-appointment.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/book-appointment.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Book Appointment | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Schedule your pet's appointment at Switzerland Animal Hospital in St. Johns, FL. Access patient forms, request appointments, and get expert veterinary care."}
+  canonical={`${site.url}/book-appointment`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

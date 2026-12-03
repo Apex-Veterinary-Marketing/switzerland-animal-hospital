@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/coupon-sign-up (the live Webflow page). Markup: src/ported/pages/coupon-sign-up.html,
+// made by scripts/port-home.py from client-docs/live/pages/coupon-sign-up.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/coupon-sign-up.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Coupon Sign Up"}
+  titleTemplate="full"
+  description={"We Are A Highly-rated, experienced, Team! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."}
+  canonical={`${site.url}/coupon-sign-up`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

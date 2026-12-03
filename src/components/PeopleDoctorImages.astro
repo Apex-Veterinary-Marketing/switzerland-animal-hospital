@@ -1,0 +1,16 @@
+---
+// The doctor's headshot(s) as Webflow renders them: the main image is
+// output but hidden (w-condition-invisible) whenever a secondary image exists,
+// and the secondary image appears only when set.
+import type { CollectionEntry } from "astro:content";
+import WfImage from "./WfImage.astro";
+interface Props { doctor: CollectionEntry<"doctors">; secondarySizes: string; id?: string }
+const { doctor, secondarySizes, id } = Astro.props;
+const { mainImage, secondaryImage, imageAltText } = doctor.data;
+const alt = imageAltText ?? "Doctor's Headshot";
+---
+
+<div class="doctor-box-image-wrapper" id={id}>
+  {mainImage && <WfImage src={mainImage} alt={alt} class={`image-fluid rounded-corners${secondaryImage ? " w-condition-invisible" : ""}`} sizes="100vw" widths={[500]} />}
+  {secondaryImage && <WfImage src={secondaryImage} alt={alt} class="image-fluid rounded-corners" sizes={secondarySizes} widths={[500, 800, 1080, 1600]} />}
+</div>

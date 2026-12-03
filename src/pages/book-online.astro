@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/book-online (the live Webflow page). Markup: src/ported/pages/book-online.html,
+// made by scripts/port-home.py from client-docs/live/pages/book-online.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/book-online.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Book Online | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Book your pet's wellness visit or vaccinations online at Switzerland Animal Hospital in St. Johns, FL."}
+  canonical={`${site.url}/book-online`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

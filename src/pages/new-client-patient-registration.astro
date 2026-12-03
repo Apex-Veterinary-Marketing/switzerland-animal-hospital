@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/new-client-patient-registration (the live Webflow page). Markup: src/ported/pages/new-client-patient-registration.html,
+// made by scripts/port-home.py from client-docs/live/pages/new-client-patient-registration.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/new-client-patient-registration.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"New Client/Patient Registration | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Register as a new client at Switzerland Animal Hospital with our easy online form. Provide your pet\u2019s information to get started with compassionate, trusted veterinary care."}
+  canonical={`${site.url}/new-client-patient-registration`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

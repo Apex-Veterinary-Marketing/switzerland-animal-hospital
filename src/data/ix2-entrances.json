@@ -1,0 +1,478 @@
+{
+ "044d7af3-6cfc-9cd4-1fdf-6eead66c4ab6": [
+  {
+   "media": [
+    "main",
+    "medium"
+   ],
+   "preset": "bottom",
+   "delay": 1450,
+   "offset": 0,
+   "event": "e-9"
+  }
+ ],
+ "f195941c-f31e-bad0-f538-47e74ef03389": [
+  {
+   "media": [
+    "main"
+   ],
+   "preset": "bottom",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-43"
+  }
+ ],
+ "e5aa2543-ac3a-5654-a9c2-6ff5766c62de": [
+  {
+   "media": [
+    "main"
+   ],
+   "preset": "shrink",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-49"
+  }
+ ],
+ "cdf810fc-03a4-8586-398b-fbd072fb7520": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 500,
+   "offset": 2,
+   "event": "e-118"
+  }
+ ],
+ "cdf810fc-03a4-8586-398b-fbd072fb751d": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "left",
+   "delay": 0,
+   "offset": 2,
+   "event": "e-120"
+  }
+ ],
+ "2f0ce9bc-c039-8b97-b632-c7c4765423b0": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 200,
+   "offset": 10,
+   "event": "e-147"
+  }
+ ],
+ "ef292339-bdec-8fec-41ff-a2d3f0239242": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 100,
+   "offset": 10,
+   "event": "e-149"
+  }
+ ],
+ "ef292339-bdec-8fec-41ff-a2d3f0239240": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "left",
+   "delay": 0,
+   "offset": 10,
+   "event": "e-151"
+  }
+ ],
+ "1488f819-286e-bac6-8520-3376c87a0dbd": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 100,
+   "offset": 20,
+   "event": "e-153"
+  }
+ ],
+ "705ca2fb-e642-5a28-c0be-96f6985b9576": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-155"
+  }
+ ],
+ "90fc006c-d2f2-99d6-614b-9e1bd7b17f24": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-159"
+  }
+ ],
+ "99e18f7c-8906-6acd-c56d-8fb277aa4fdc": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 10,
+   "event": "e-169"
+  }
+ ],
+ "105c439d-cf6d-dfb6-f25f-f083c0b38e2b": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "left",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-174"
+  }
+ ],
+ "a8f4f23e-6741-41ad-adcd-1101d33ac7bd": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 0,
+   "event": "e-188"
+  }
+ ],
+ "b589473a-3f4c-4671-564d-4dedb40e1deb": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "left",
+   "delay": 300,
+   "offset": 20,
+   "event": "e-190"
+  }
+ ],
+ "b8923ce6-e652-a6d3-e7fc-1ed2ddc19999": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-192"
+  }
+ ],
+ "b8923ce6-e652-a6d3-e7fc-1ed2ddc1999c": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-194"
+  }
+ ],
+ "b8923ce6-e652-a6d3-e7fc-1ed2ddc199a5": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-196"
+  }
+ ],
+ "b8923ce6-e652-a6d3-e7fc-1ed2ddc199af": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-198"
+  }
+ ],
+ "b8923ce6-e652-a6d3-e7fc-1ed2ddc199b9": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-200"
+  }
+ ],
+ "84ae3ab5-0286-b3a1-3cf7-5fd40dc132a5": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-265"
+  }
+ ],
+ "18a6c8cd-c0f1-b9d1-55b1-8facaee98832": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "bottom",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-364"
+  }
+ ],
+ "583f06cd-a764-3c0f-b403-0841c995dcb9": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-401"
+  }
+ ],
+ "3ddd6acb-7292-aeb4-fb91-37741c3634c9": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-405"
+  }
+ ],
+ "3e8c9be5-fb8b-1235-04af-666494092ccd": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-409"
+  }
+ ],
+ "735f9d34-b573-031b-8ca3-c4e8f694c052": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-411"
+  }
+ ],
+ "4144bb1a-a24a-df7f-eb3a-7eb0dc00a522": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-537"
+  },
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-549"
+  }
+ ],
+ "4f1c8faf-aac2-58bc-ce22-a1a50204f54b": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-541"
+  },
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-557"
+  }
+ ],
+ "cbbb2aaa-f0b7-8a05-e0f0-6f251650f83a": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-545"
+  },
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 200,
+   "offset": 20,
+   "event": "e-553"
+  }
+ ],
+ "143d6ab9-933b-5faa-c534-1c98080ef0c3": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 0,
+   "offset": 20,
+   "event": "e-563"
+  }
+ ],
+ "143d6ab9-933b-5faa-c534-1c98080ef0cd": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 150,
+   "offset": 20,
+   "event": "e-569"
+  }
+ ],
+ "143d6ab9-933b-5faa-c534-1c98080ef0d7": [
+  {
+   "media": [
+    "main",
+    "medium",
+    "small",
+    "tiny"
+   ],
+   "preset": "right",
+   "delay": 300,
+   "offset": 20,
+   "event": "e-571"
+  }
+ ]
+}

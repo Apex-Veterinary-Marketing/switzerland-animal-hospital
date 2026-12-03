@@ -26,7 +26,7 @@ const clean = (node: Record<string, any>) =>
 export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, any>[]> {
   const site = await getSiteInfo();
   const abs = (path: string) => new URL(path, origin).href;
-  const socials = (await getAllSocialLinks()).map((s) => s.data.link);
+  const socials = (await getAllSocialLinks()).map((s) => s.data.link).filter((l): l is string => Boolean(l));
   const reviewLinks = [site.googleReviewsLink, site.facebookReviewsLink, site.yelpReviewLink].filter((l): l is string => Boolean(l));
   const areas = (site.serviceAreaOfCoverage || "").split(",").map((s) => s.trim()).filter(Boolean);
 

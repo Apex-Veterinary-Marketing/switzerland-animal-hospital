@@ -1,0 +1,20 @@
+---
+// Exact replica of https://www.switzerlandanimalhospital.com/careers (the live Webflow page). Markup: src/ported/pages/careers.html,
+// made by scripts/port-home.py from client-docs/live/pages/careers.html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import html from "../ported/pages/careers.html?raw";
+import { getSiteInfo } from "../lib/data/site";
+import { withTrackingPhone } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={"Careers | Switzerland Animal Hospital"}
+  titleTemplate="full"
+  description={"Explore rewarding career opportunities at Switzerland Animal Hospital. Join our compassionate veterinary team and make a difference in the lives of pets and their families."}
+  canonical={`${site.url}/careers`}
+  breadcrumb={false}
+>
+  <Fragment set:html={withTrackingPhone(html, site)} />
+</BaseLayout>

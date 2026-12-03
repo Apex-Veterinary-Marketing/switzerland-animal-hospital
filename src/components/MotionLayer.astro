@@ -26,6 +26,7 @@ import "../styles/motion.css";
 </script>
 
 <script>
+  import ixEntrances from "../data/ix2-entrances.json";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
 
@@ -71,17 +72,81 @@ import "../styles/motion.css";
   if (reduceMotion || !("IntersectionObserver" in window)) {
     items.forEach(settle);
   } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          reveal(entry.target as HTMLElement);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-    items.forEach((el) => observer.observe(el));
+    // Optional data-reveal-offset="N" (percent of the viewport height): reveal
+    // as soon as the element's top passes N% above the bottom edge — how
+    // Webflow's "scroll into view" offset works. Without it, the default
+    // threshold below applies.
+    const observers = new Map<string, IntersectionObserver>();
+    const observerFor = (offset: string | null) => {
+      const key = offset ?? "default";
+      let obs = observers.get(key);
+      if (!obs) {
+        obs = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              reveal(entry.target as HTMLElement);
+              obs!.unobserve(entry.target);
+            }
+          },
+          offset === null
+            ? { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+            : { threshold: 0, rootMargin: `0px 0px -${parseFloat(offset) || 0}% 0px` }
+        );
+        observers.set(key, obs);
+      }
+      return obs;
+    };
+    items.forEach((el) => observerFor(el.getAttribute("data-reveal-offset")).observe(el));
+  }
+
+  // ---------- Live IX2 scroll entrances ----------
+  // Entrances copied from the live site's IX2 data (src/data/ix2-entrances.json, made by
+  // scripts/extract-ix2-entrances.py). Presets: slideInBottom / slideInLeft / slideInRight move 100px while
+  // fading in, shrinkIn starts at 1.25x; all run 1000ms outQuart after the event delay (see motion.css, section 4).
+  // Breakpoints as Webflow: main >= 992, medium >= 768, small >= 480, tiny below. An element with no entrance at
+  // the current breakpoint stays visible at rest; an element matched twice at one breakpoint runs its first entrance only;
+  // an element that is not laid out (display: none at this breakpoint) waits until it is shown.
+  if (!reduceMotion) {
+    type IxEntrance = { media: string[]; preset: string; delay: number; offset: number };
+    const width = window.innerWidth;
+    const bp = width >= 992 ? "main" : width >= 768 ? "medium" : width >= 480 ? "small" : "tiny";
+    const seen = new WeakSet<HTMLElement>();
+    const observers = new Map<number, IntersectionObserver>();
+    const runEntrance = (el: HTMLElement) => el.classList.add("is-ix-go");
+    const observerFor = (offset: number) => {
+      let obs = observers.get(offset);
+      if (!obs) {
+        obs = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              runEntrance(entry.target as HTMLElement);
+              obs!.unobserve(entry.target);
+            }
+          },
+          { threshold: 0, rootMargin: `0px 0px -${offset}% 0px` }
+        );
+        observers.set(offset, obs);
+      }
+      return obs;
+    };
+    for (const [wid, list] of Object.entries(ixEntrances as Record<string, IxEntrance[]>)) {
+      const entrance = list.find((e) => e.media.includes(bp));
+      if (!entrance) continue;
+      document
+        .querySelectorAll<HTMLElement>(`[data-w-id="${wid}"], [id^="w-node-_${wid}-"], [id^="w-node-${wid}-"]`)
+        .forEach((el) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+          el.setAttribute("data-ix-entrance", entrance.preset);
+          el.style.setProperty("--ix-delay", `${entrance.delay}ms`);
+          // Not laid out (display: none at this breakpoint): the observer waits until it is shown, as live does
+          // (live keeps those at opacity 0 while hidden).
+          if (!("IntersectionObserver" in window)) runEntrance(el);
+          else observerFor(entrance.offset).observe(el);
+        });
+    }
   }
 
   (window as unknown as { __motionReady?: boolean }).__motionReady = true;

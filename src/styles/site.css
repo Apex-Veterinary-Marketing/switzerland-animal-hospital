@@ -331,3 +331,7 @@ img.office-gallery-thumbnail { height: 181px; }
 .services-content-rt figure.emergency-care-image > img { display: block; width: 100%; max-width: none; height: auto; border-radius: 1em; }
 .services-content-rt figure.service-photo,
 .services-content-rt figure.emergency-care-image { max-width: 100%; }
+
+/* Service FAQs: full width of the content column when closed, not only when opened. */
+.services-content-wrapper-3 > .service-faqs-content { width: 100%; align-self: stretch; }
+.service-faqs-content .faq-trigger-2 { width: 100%; }

@@ -17,9 +17,7 @@ contentBlocks:
     style: "default"
   - body: "<p>Our veterinary staff uses advanced diagnostics and surgical techniques to ensure each procedure is as safe and effective as possible. We also offer post-surgical pain management, follow-up care, and ongoing monitoring to support a smooth recovery.</p><p>If your pet is showing signs of chronic ear discomfort—such as head shaking, odor, discharge, or ear sensitivity—<a href=\"/request-an-appointment\">contact us</a> or call us at <a href=\"tel:+19048305156\">(904) 287-2527</a> to schedule an appointment. Our Saint Johns, FL team is ready to help your pet feel better with compassionate, expert care.</p>"
     style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ear-surgery.jpg\" alt=\"Ear Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
-    style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ear-surgery-2.jpg\" alt=\"Ear Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/ear-surgery.jpg\" alt=\"Ear Surgery at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
     style: "default"
 faqs: []
 ---

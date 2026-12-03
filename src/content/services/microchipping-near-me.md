@@ -19,7 +19,7 @@ contentBlocks:
     style: "default"
   - body: "<h2>How is a Microchip Implanted?</h2><p>The procedure is very similar to a routine vaccination. We use a specialized needle to move a tiny chip—about the size of a grain of rice—just under the skin between the shoulder blades.</p><p>There is no downtime, and your pet can return to their normal activities right away. If your pet is already scheduled for a procedure like a spay, neuter, or dental cleaning, we can also tip-in the chip while they are under anesthesia.</p><h2>Important Note on Registration</h2><p>A microchip is not a GPS tracker; it holds a unique ID number that links to your contact information in a secure database. To ensure a successful reunion, it is essential for pet owners to keep their contact details updated with the microchip manufacturer.</p><p>Give your pet a permanent voice. <a href=\"/request-an-appointment\">Contact </a>Switzerland Animal Hospital at <a href=\"tel:+19048305156\">(904) 287-2527</a> to schedule your microchipping appointment today.</p>"
     style: "default"
-  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/microchipping-near-me.jpg\" alt=\"Microchipping at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;max-width:1200px;height:auto;margin:0 auto\"></figure>"
+  - body: "<figure class=\"service-photo\"><img src=\"/images/pexels/microchipping-near-me.jpg\" alt=\"Microchipping at Switzerland Animal Hospital\" loading=\"lazy\" width=\"1200\" height=\"800\" style=\"display:block;width:100%;height:auto;border-radius:1em\"></figure>"
     style: "default"
 faqs: []
 ---

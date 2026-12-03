@@ -19,7 +19,6 @@ contentBlocks:
     imageSrc: "/images/site/dental-extract.jpg"
     style: "default"
   - body: ""
-    imageSrc: "/images/pexels/dentistry.jpg"
     style: "default"
   - body: "<div class=\"w-embed\"><a class=\"button button-color-outline w-inline-block\" href=\"/request-an-appointment\" style=\"margin-bottom: 1em;\"><div>Schedule an Appointment</div></a></div>"
     style: "cta"

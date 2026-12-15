@@ -16,7 +16,8 @@
     "check:links": "node scripts/check-links.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "verify": "astro check && npm run check:tokens && npm run test:palette && astro build && npm run check:links",
-    "check:posts": "node scripts/check-posts.mjs"
+    "check:posts": "node scripts/check-posts.mjs",
+    "test:publish": "node --test scripts/publish-from-issue.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

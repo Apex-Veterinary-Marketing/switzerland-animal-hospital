@@ -107,7 +107,7 @@ export const siteInfo: SiteInfo = {
   yelpReviewLink: "https://www.yelp.com/biz/switzerland-animal-hospital-st-johns",
   googleWidgetId: "ChIJ37yJODzO5YgRGr-xjN1mvI0",
   gtmId: "GTM-N597DXHV",
-  url: "https://www.switzerlandanimalhospital.com",
+  url: "https://switzerlandanimalhospital.com",
   logoColor: "/images/site/sah-logo.png",
   logoWhite: "/images/site/sah-logo--white.png",
 };
